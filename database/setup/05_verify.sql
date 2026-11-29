@@ -1,3 +1,6 @@
+-- Name: Ishimwe Florence
+-- ID: 20251SEN040
+-- Group C wednesday
 -- Project: Tourist Transport and Trip Management System
 -- Purpose: Verify database configuration
 
