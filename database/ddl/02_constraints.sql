@@ -1,3 +1,11 @@
+/*
+Name: Ishimwe Florence
+ID: 20251SEN040
+Group: C Wednesday
+Project: Tourist Transport and Trip Management System
+Phase IV: constraints
+*/
+
 -- 1. Vendor: ON DELETE CASCADE
 ALTER TABLE TRIP
 DROP CONSTRAINT fk_trip_vendor;
