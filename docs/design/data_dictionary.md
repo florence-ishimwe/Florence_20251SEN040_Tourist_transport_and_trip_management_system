@@ -74,3 +74,106 @@ This data dictionary describes the five entities, their columns, meanings, keys,
 
 **Note:** Required and optional constraints are preliminary logical-design decisions. They must be checked against the complete dataset and lookup data before implementation in Oracle.
 
+
+## Phase IV 
+
+## 1. VENDOR Table
+
+**Purpose:** Stores taxi service providers identified in the NYC TLC dataset.
+
+**Normalization:** Vendor information is separated from trip records to avoid repeating provider details.
+
+**Primary Key:** VendorID, taken from the source dataset.
+
+| Column | Data Type | NULL? | Constraint | Why / Description |
+|---|---|---|---|---|
+| VendorID | NUMBER(10) | No | PK | Uniquely identifies each taxi provider. |
+
+## 2. LOCATION Table
+
+**Purpose:** Stores taxi pickup and drop-off location identifiers.
+
+**Normalization:** Location information is stored once and referenced by TRIP, avoiding repeated location records.
+
+**Primary Key:** LocationID, taken from the source dataset.
+
+| Column | Data Type | NULL? | Constraint | Why / Description |
+|---|---|---|---|---|
+| LocationID | NUMBER(10) | No | PK | Uniquely identifies each taxi zone. |
+
+## 3. RATE_CODE Table
+
+**Purpose:** Stores the rate categories used for taxi trips.
+
+**Normalization:** Rate categories are separated from trip records to avoid repeating the same category information.
+
+**Primary Key:** RatecodeID, taken from the source dataset.
+
+| Column | Data Type | NULL? | Constraint | Why / Description |
+|---|---|---|---|---|
+| RatecodeID | NUMBER(10) | No | PK | Uniquely identifies a trip rate category. |
+
+## 4. PAYMENT_TYPE Table
+
+**Purpose:** Stores payment method identifiers used in taxi trips.
+
+**Normalization:** Payment methods are separated from trip records to reduce repeated values.
+
+**Primary Key:** PaymentTypeID, taken from the source dataset.
+
+| Column | Data Type | NULL? | Constraint | Why / Description |
+|---|---|---|---|---|
+| PaymentTypeID | NUMBER(10) | No | PK | Uniquely identifies a payment method. |
+
+## 5. TRIP Table
+
+**Purpose:** Stores individual taxi trip records, including pickup and drop-off times, passenger information, distance, payment and fare details.
+
+**Normalization:** TRIP references VENDOR, LOCATION, RATE_CODE and PAYMENT_TYPE through foreign keys. This reduces repeated reference information and supports Third Normal Form (3NF).
+
+**Primary Key:** TripID is a generated surrogate key because the source dataset does not provide a unique trip identifier.
+
+| Column | Data Type | NULL? | Constraint | Why / Description |
+|---|---|---|---|---|
+| TripID | NUMBER(10) | No | PK | Generated unique identifier for each trip. |
+| VendorID | NUMBER(10) | No | FK | Identifies the taxi service provider. |
+| PickupDateTime | TIMESTAMP | No | CK | Records when the trip started. |
+| DropoffDateTime | TIMESTAMP | No | CK | Records when the trip ended. |
+| PassengerCount | NUMBER(5) | Yes | CK | Records the number of passengers. |
+| TripDistance | NUMBER(10,2) | No | CK | Records the distance travelled. |
+| RatecodeID | NUMBER(10) | Yes | FK | Identifies the rate category. |
+| StoreAndFwdFlag | CHAR(1) | Yes | CK | Indicates whether trip data was stored and forwarded. |
+| PickupLocationID | NUMBER(10) | No | FK | Identifies the pickup taxi zone. |
+| DropoffLocationID | NUMBER(10) | No | FK | Identifies the drop-off taxi zone. |
+| PaymentTypeID | NUMBER(10) | Yes | FK | Identifies the payment method. |
+| FareAmount | NUMBER(10,2) | No | CK | Records the base fare. |
+| Extra | NUMBER(10,2) | Yes | — | Records additional charges. |
+| MTATax | NUMBER(10,2) | Yes | — | Records the MTA tax. |
+| TipAmount | NUMBER(10,2) | Yes | CK | Records the passenger tip. |
+| TollsAmount | NUMBER(10,2) | Yes | CK | Records toll charges. |
+| ImprovementSurcharge | NUMBER(10,2) | Yes | CK | Records the improvement surcharge. |
+| TotalAmount | NUMBER(10,2) | No | CK | Records the total trip charge. |
+| CongestionSurcharge | NUMBER(10,2) | Yes | CK | Records the congestion surcharge. |
+| AirportFee | NUMBER(10,2) | Yes | CK | Records the airport fee. |
+
+## 6. Relationships
+
+| Parent Table | Child Table | Relationship | Foreign Key |
+|---|---|---|---|
+| VENDOR | TRIP | One-to-Many | VendorID |
+| RATE_CODE | TRIP | One-to-Many | RatecodeID |
+| LOCATION | TRIP | One-to-Many | PickupLocationID |
+| LOCATION | TRIP | One-to-Many | DropoffLocationID |
+| PAYMENT_TYPE | TRIP | One-to-Many | PaymentTypeID |
+
+## 7. Normalization Summary
+
+The database is designed to follow Third Normal Form (3NF):
+
+- Each table has a primary key.
+- Each column stores one value.
+- Non-key attributes depend on the whole primary key.
+- Reference information is separated into parent tables.
+- Trip details are stored in the TRIP table.
+
+**Note:** Data types, NULL rules and constraints are preliminary. They must be checked against the actual staging data before final table creation.
