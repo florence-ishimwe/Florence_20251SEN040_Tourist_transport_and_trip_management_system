@@ -67,9 +67,19 @@ BEGIN
 
 EXCEPTION
     WHEN DUP_VAL_ON_INDEX THEN
-        RAISE_APPLICATION_ERROR(-20003, 'Duplicate trip information.');
+        RAISE_APPLICATION_ERROR(
+            -20003,
+            'Duplicate trip information.'
+        );
 
     WHEN OTHERS THEN
-        RAISE_APPLICATION_ERROR(-20004, 'Unable to add trip: ' || SQLERRM);
+        IF SQLCODE BETWEEN -20999 AND -20000 THEN
+            RAISE;
+        ELSE
+            RAISE_APPLICATION_ERROR(
+                -20004,
+                'Unable to add trip: ' || SQLERRM
+            );
+        END IF;
 END;
 /
