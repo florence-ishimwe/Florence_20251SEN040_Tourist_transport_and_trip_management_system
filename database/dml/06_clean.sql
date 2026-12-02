@@ -1,4 +1,7 @@
 
+-- Name: Ishimwe Florence
+-- ID: 20251SEN040
+-- Group: C Wednesday
 -- Project: Tourist Transport and Trip Management System
 -- Phase IV: Data Cleaning and Quality Checks
 -- Dataset: NYC TLC Yellow Taxi January 2023
