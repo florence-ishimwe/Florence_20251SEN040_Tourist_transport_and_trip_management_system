@@ -1,0 +1,75 @@
+
+-- Student Name:
+-- Student ID:
+-- Group:
+-- Project: Tourist Transport and Trip Management System
+-- Phase VI: Create Holidays and Audit Tables
+-- File: 01_create_holidays.sql
+
+-- =========================================
+-- 1. CREATE HOLIDAYS TABLE
+-- =========================================
+
+CREATE TABLE HOLIDAYS (
+    HOLIDAY_ID NUMBER GENERATED ALWAYS AS IDENTITY,
+    HOLIDAY_DATE DATE NOT NULL,
+    HOLIDAY_NAME VARCHAR2(100) NOT NULL,
+
+    CONSTRAINT PK_HOLIDAYS PRIMARY KEY (HOLIDAY_ID),
+    CONSTRAINT UQ_HOLIDAY_DATE UNIQUE (HOLIDAY_DATE)
+);
+
+-- =========================================
+-- 2. CREATE AUDIT LOG TABLE
+-- =========================================
+
+CREATE TABLE AUDIT_LOG (
+    AUDIT_ID NUMBER GENERATED ALWAYS AS IDENTITY,
+    DB_USERNAME VARCHAR2(128) NOT NULL,
+    ACTION_DATE TIMESTAMP DEFAULT SYSTIMESTAMP NOT NULL,
+    TABLE_NAME VARCHAR2(30) NOT NULL,
+    OPERATION VARCHAR2(10) NOT NULL,
+    RESULT VARCHAR2(10) NOT NULL,
+    DETAILS VARCHAR2(4000),
+
+    CONSTRAINT PK_AUDIT_LOG PRIMARY KEY (AUDIT_ID),
+
+    CONSTRAINT CK_AUDIT_OPERATION
+    CHECK (OPERATION IN ('INSERT', 'UPDATE', 'DELETE')),
+
+    CONSTRAINT CK_AUDIT_RESULT
+    CHECK (RESULT IN ('ALLOWED', 'DENIED'))
+);
+
+-- =========================================
+-- 3. INSERT RWANDA PUBLIC HOLIDAYS
+-- =========================================
+
+INSERT INTO HOLIDAYS (HOLIDAY_DATE, HOLIDAY_NAME)
+VALUES (DATE '2026-12-25', 'Christmas Day');
+
+INSERT INTO HOLIDAYS (HOLIDAY_DATE, HOLIDAY_NAME)
+VALUES (DATE '2026-12-26', 'Boxing Day');
+
+INSERT INTO HOLIDAYS (HOLIDAY_DATE, HOLIDAY_NAME)
+VALUES (DATE '2026-12-28', 'Boxing Day Observed');
+
+INSERT INTO HOLIDAYS (HOLIDAY_DATE, HOLIDAY_NAME)
+VALUES (DATE '2027-01-01', 'New Years Day');
+
+INSERT INTO HOLIDAYS (HOLIDAY_DATE, HOLIDAY_NAME)
+VALUES (DATE '2027-01-02', 'Day After New Years Day');
+
+INSERT INTO HOLIDAYS (HOLIDAY_DATE, HOLIDAY_NAME)
+VALUES (DATE '2027-01-04', 'New Years Day Observed');
+
+COMMIT;
+
+-- =========================================
+-- 4. VERIFY TABLES AND HOLIDAYS
+-- =========================================
+
+SELECT * FROM HOLIDAYS
+ORDER BY HOLIDAY_DATE;
+
+SELECT * FROM AUDIT_LOG;
