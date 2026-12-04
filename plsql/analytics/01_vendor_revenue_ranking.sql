@@ -1,8 +1,7 @@
--- Student Name:
--- Student ID:
--- Group:
+-- Name: Ishimwe Florence
+-- ID: 20251SEN040
+-- Group: C wednesday
 -- Project: Tourist Transport and Trip Management System
-
 -- Business Question:
 -- Which vendors generate the highest total revenue?
 
