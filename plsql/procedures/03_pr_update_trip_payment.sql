@@ -1,8 +1,8 @@
 
 /*
-Student Name: [Your Name]
-Student ID: [Your Student ID]
-Group: [Your Group]
+Name: Ishimwe Florence
+ID: 20251SEN040
+Group: C wednesday
 Project: Tourist Transport and Trip Management System
 Phase: V - PL/SQL Development
 Object: PR_UPDATE_TRIP_PAYMENT
