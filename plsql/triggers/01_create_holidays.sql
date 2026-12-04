@@ -1,7 +1,7 @@
 
--- Student Name:
--- Student ID:
--- Group:
+-- Name: Ishimwe Florence
+-- ID: 20251SEN040
+-- Group: C wednesday
 -- Project: Tourist Transport and Trip Management System
 -- Phase VI: Create Holidays and Audit Tables
 -- File: 01_create_holidays.sql
