@@ -1,0 +1,15 @@
+-- Name: Ishimwe Florence
+-- ID: 20251SEN040
+-- Group: C wednesday
+-- Project: Tourist Transport and Trip Management System
+
+SELECT
+    VENDORID,
+    TRIPID,
+    PICKUPDATETIME,
+    LEAD(PICKUPDATETIME) OVER (
+        PARTITION BY VENDORID
+        ORDER BY PICKUPDATETIME
+    ) AS NEXT_TRIP_PICKUP
+FROM TRIP
+ORDER BY VENDORID, PICKUPDATETIME;
