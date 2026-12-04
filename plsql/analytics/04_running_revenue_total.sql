@@ -1,0 +1,15 @@
+-- Name: Ishimwe Florence
+-- ID: 20251SEN040
+-- Group: C wednesday
+-- Project: Tourist Transport and Trip Management System
+SELECT
+    TRIPID,
+    PICKUPDATETIME,
+    TOTALAMOUNT,
+    SUM(TOTALAMOUNT) OVER (
+        ORDER BY PICKUPDATETIME, TRIPID
+        ROWS BETWEEN UNBOUNDED PRECEDING
+        AND CURRENT ROW
+    ) AS RUNNING_REVENUE
+FROM TRIP
+ORDER BY PICKUPDATETIME, TRIPID;
