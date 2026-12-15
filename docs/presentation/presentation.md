@@ -1,211 +1,285 @@
 
-# Tourist Transport and Trip Management System
+# TOURIST TRANSPORT AND TRIP MANAGEMENT SYSTEM
+## Final Project Presentation
 
-## Slide 1: Title
+### Slide 1: Title
 
 **Tourist Transport and Trip Management System**
 
-- Name: Ishimwe Florence
+- Student Name: Ishimwe Florence
 - Student ID: 20251SEN040
-- Course: Database Development with PL/SQL
+- Group: C
+- Course: Database Management Systems
+- Database: Oracle Database 21c XE
+- PDB: WED_20251SEN040_FLORENCE_TTM_DB
 - Instructor: Eric Maniraguha
 - GitHub: https://github.com/florence-ishimwe/Florence_20251SEN040_Tourist_transport_management_system
 
----
+**GitHub Repository:**
 
-## Slide 2: Background and Problem
-
-### Project context
-
-Rwanda Explorer Travel Ltd is a proposed transport company scenario serving individual customers and groups. It manages trips to different destinations using cars, SUVs and passenger vans.
-
-### Who is affected?
-
-- Customers
-- Booking staff
-- Drivers
-- Company managers
-
-### Problem statement
-
-Many transport companies face challenges managing customer bookings, vehicle availability, driver assignments, trip schedules and payments using manual methods. This can lead to booking conflicts, assigning multiple trips to the same driver or vehicle, scheduling difficulties, delays and poor record management.
+https://github.com/florence-ishimwe/Florence_20251SEN040_Tourist_transport_and_trip_management_system
 
 ---
 
-## Slide 3: Motivation
+### Slide 2: Background and Problem
 
-### Why this project was chosen
+**Project Context**
 
-This project was chosen because transport management plays an important role in serving individuals and groups who need reliable transportation. Managing customers, drivers, vehicles, bookings and payments efficiently is essential for smooth daily operations.
+The project focuses on developing a centralized database solution for organizing and analyzing transport trip information.
 
-We are motivated to develop a database system that can organize transport information, reduce manual work and make it easier for company staff to coordinate trips.
+**Problem Statement**
 
-### Project focus
+Transport operations require reliable management of trip records, vendors, pickup and drop-off locations, payment types and financial information.
 
-The project focuses on developing a centralized database system for managing customer information, driver assignments, vehicle availability, trip bookings, destinations and payments.
+Poorly organized records can lead to:
 
----
+- Inconsistent or inaccurate trip information.
+- Difficulties retrieving transport records.
+- Limited reporting and analysis.
+- Weak data validation and control.
+- Challenges monitoring revenue and trip activity.
 
-## Slide 4: Project Objectives
+**Who Benefits?**
 
-### Main objective
-
-To develop a centralized database system for managing the transport operations of Rwanda Explorer Travel Ltd, including customers, drivers, vehicles, bookings, destinations and payments.
-
-### Specific objectives
-
-1. To manage customer information by storing and organizing customer details in a centralized database.
-2. To manage drivers and vehicles by maintaining their records and supporting appropriate driver and vehicle assignments.
-3. To manage bookings and destinations by recording trip details, scheduling transportation and reducing booking conflicts.
-4. To manage payments by recording customer payments and tracking booking payment status.
-5. To apply SQL and PL/SQL features to improve data management, accuracy and consistency.
+- Transport operators.
+- Database administrators.
+- Management and reporting staff.
+- Users who need transport information.
 
 ---
 
-## Slide 5: Research — Existing Solutions and Gaps
+### Slide 3: Solution and Objectives
 
-| Research source | What it contributes | Gap / relevance to our project |
-|---|---|---|
-| Hartleb et al. (2022) | Studies vehicle scheduling for on-demand transport fleets. | Focuses on fleet scheduling models rather than a small company's integrated booking database. |
-| Al-Hawari et al. (2020) | Examines a bus location tracking information system. | Focuses on bus tracking, while our project focuses on bookings, driver and vehicle assignments, and payments. |
-| Distinctive Systems – Coach Manager | Provides commercial coach booking, scheduling and administrative features. | A commercial solution; our project will develop a smaller, learning-focused database system for Rwanda Explorer Travel Ltd. |
-| NISR Rwanda (2024) | Provides statistical information about Rwanda's transport and tourism sectors. | Provides background evidence rather than operational booking records for our proposed system. |
+**Proposed Solution**
 
-**Research gap:** There is an opportunity to develop a focused database system that integrates customer, driver, vehicle, destination, booking and payment management for a transport company.
+An Oracle relational database system that stores, validates, manages and analyzes transport trip records.
+
+**Main Objective**
+
+To develop a centralized database system that improves transport data management, integrity, security and reporting.
+
+**Specific Objectives**
+
+1. Store and organize trip information.
+2. Manage vendor, location and payment-type records.
+3. Apply primary keys, foreign keys and constraints.
+4. Implement PL/SQL procedures, functions and packages.
+5. Apply triggers and auditing for business-rule enforcement.
+6. Provide an interactive reporting interface using Oracle APEX.
 
 ---
 
-## Slide 6: Data Source
+### Slide 4: Data Source and Database Design
 
-### Dataset
+**Dataset Source**
 
-**New York City Taxi and Limousine Commission (TLC)**
+New York City Taxi and Limousine Commission (NYC TLC).
 
-January 2023 Yellow Taxi Trip Records.
-
-### Dataset size and sample
-
-The January 2023 file contained 3,066,766 original records. A 1,000-record sample with 19 columns was used for preliminary analysis.
-
-### Example fields
-
-| Field | Example meaning |
-|---|---|
-| `tpep_pickup_datetime` | Date and time trip began |
-| `tpep_dropoff_datetime` | Date and time trip ended |
-| `passenger_count` | Number of passengers |
-| `trip_distance` | Trip distance in miles |
-| `fare_amount` / `total_amount` | Fare and total charged |
-
-### Sample Dataset Records
-
-| Pickup datetime | Drop-off datetime | Passengers | Distance (miles) |
-|---|---|---|---|
-| 1/1/2023 0:32 | 1/1/2023 0:40 | 1 | 0.97 |
-| 1/1/2023 0:55 | 1/1/2023 1:01 | 1 | 1.10 |
-| 1/1/2023 0:25 | 1/1/2023 0:37 | 1 | 2.51 |
+Dataset: January 2023 Yellow Taxi Trip Records.
 
 Source: https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page
 
----
+**Dataset Information**
 
-## Slide 7: Proposed Solution and Innovation
+- Original dataset: 3,066,766 records.
+- Working sample: 1,000 records.
+- Original file format: Parquet.
+- Working sample: Excel.
+- Dataset columns: 19.
 
-### Proposed database solution
+**Database Design**
 
-An Oracle relational database will centralize customer details, bookings, driver assignments, vehicle information, destinations and payments.
+Main tables:
 
-### Planned innovation: User interface
+- TRIP
+- VENDOR
+- LOCATION
+- RATE_CODE
+- PAYMENT_TYPE
 
-Oracle APEX is the planned tool for building an interactive web interface connected to the Oracle database.
+Additional database objects support staging, holiday management and auditing.
 
-### How it will work
+**Database Environment**
 
-- Staff use APEX forms to enter and update records.
-- Reports allow staff to view bookings, vehicle assignments and payments.
-- APEX pages call PL/SQL procedures where appropriate; database rules remain in PL/SQL.
-- The working application will be demonstrated live during the final presentation.
+- Oracle Database 21c XE.
+- Schema: FLORENCE_ADMIN.
+- Tablespaces: TTM_DATA, TTM_IDX and TTM_TEMP.
 
----
-
-## Slide 8: Planned Database Design
-
-The system will use six main tables:
-
-1. CUSTOMER
-2. DRIVER
-3. VEHICLE
-4. DESTINATION
-5. BOOKING
-6. PAYMENT
-
-These tables will be connected through relationships to organize customer bookings, driver and vehicle assignments, destinations and payments.
+**ERD:** Insert your ERD image here.
 
 ---
 
-## Slide 9: PL/SQL Approach
+### Slide 5: Business Process
 
-| PL/SQL feature | Planned use in this system |
+**Main Process: Trip Data Management**
+
+1. Obtain the original NYC TLC dataset.
+2. Inspect and prepare the working dataset.
+3. Design the relational database.
+4. Create tables and integrity constraints.
+5. Load the prepared trip records.
+6. Apply PL/SQL business logic.
+7. Enforce business rules using triggers.
+8. Record database activities through auditing.
+9. Display information through Oracle APEX reports and dashboards.
+
+**Business Process Model:** Insert your Phase I BPM diagram here.
+
+---
+
+### Slide 6: PL/SQL Approach
+
+**Implemented PL/SQL Features**
+
+| Feature | Implementation |
 |---|---|
-| **Procedures** | Create or update bookings; record a payment; assign a driver and vehicle. |
-| **Functions** | Calculate the booking total or return the outstanding balance. |
-| **Cursors** | Process and display a customer's bookings or a list of scheduled trips. |
-| **Triggers** | Validate changes and automatically update a related status when a payment is recorded. |
-| **Packages** | Group related booking and payment procedures/functions into reusable modules. |
-| **Exception handling** | Handle invalid booking IDs, unavailable vehicles and invalid payment amounts. |
+| Procedures | Add, update and delete trips; vendor trip reporting |
+| Functions | Calculate trip duration, trip totals and vendor statistics |
+| Packages | PKG_TRIP_MANAGEMENT groups related trip operations |
+| Cursors | Process vendor trip reports |
+| Bulk processing | BULK COLLECT with LIMIT 100 |
+| Exceptions | Handle invalid input and database errors |
+| Transactions | COMMIT, ROLLBACK and SAVEPOINT |
+| Analytics | RANK, LAG, LEAD and running revenue totals |
+
+**Examples**
+
+- PR_ADD_TRIP
+- PR_UPDATE_TRIP_TIP
+- PR_DELETE_TRIP
+- FN_TRIP_DURATION
+- FN_TRIP_TOTAL
+- PKG_TRIP_MANAGEMENT
 
 ---
 
-## Slide 10: Expected Results
+### Slide 7: Triggers, Security and Auditing
 
-By the end of the project, we expect to demonstrate:
+**Database Business Rules**
 
-- An Oracle database containing the six planned tables and their relationships.
-- Working SQL constraints and PL/SQL program units.
-- A booking workflow that records a customer, destination, assigned vehicle and driver.
-- Payment recording and retrieval of booking/payment information.
-- An Oracle APEX interface connected to the real database, with forms and reports.
-- Test cases showing valid operations and handling of invalid data.
+- Weekday and holiday restrictions.
+- Validation of trip operations.
+- Protection of important reference data.
+- Trigger-based enforcement of business rules.
 
-### Demonstration goal
+**Security**
 
-Show a staff member creating a booking, viewing it in a report and recording its payment.
+- Employee role: TTM_EMPLOYEE_ROLE.
+- Database privileges assigned through roles.
+- SQL injection protection using safe SQL practices and bind variables.
+- Unauthorized database access restricted by privileges.
 
----
+**Auditing**
 
-## Slide 11: Future Improvements and Limitations
+- Audit records for database operations.
+- Capture of user, date, table, operation and result.
+- Recording of denied operations.
 
-### Limitations
+**Demonstration Evidence**
 
-- The TLC dataset comes from New York taxi trips, not a Rwandan tourism company.
-- It is useful as a transport-data reference, but it does not supply our actual customer, driver or vehicle records.
-- The first version will focus on core booking and payment management rather than live GPS tracking.
+- Show a denied DML operation.
+- Display its corresponding audit record.
+- Show the access-control and SQL injection protection tests.
 
-### Future improvements
-
-- Add GPS tracking and live vehicle location.
-- Add customer notifications by SMS or email.
-- Integrate online payment services.
-- Develop a mobile application.
-- Add analytics for demand, vehicle utilization and revenue trends.
+**Screenshots:** Insert security and audit screenshots here.
 
 ---
 
-## Slide 12: References (APA)
+### Slide 8: Innovation – Oracle APEX
 
-Al-Hawari, F., Al-Sammarraie, M., & Al-Khaffaf, H. (2020). Design, validation, and comparative analysis of a private bus location tracking information system. *Journal of Advanced Transportation*. https://doi.org/10.1155/2020/8895927
+**Innovation Tool**
 
-Distinctive Systems. (n.d.). *Coach Manager*. https://www.distinctive-systems.com/
+Oracle Application Express (APEX) 24.2.
 
-Hartleb, P., Friedrich, M., & Richter, B. (2022). Vehicle scheduling for on-demand vehicle fleets in macroscopic travel demand models. *Transportation*. https://doi.org/10.1007/s11116-021-10205-4
+The application is connected to the Oracle database and provides an interactive interface for viewing transport information.
 
-National Institute of Statistics of Rwanda. (2024). *Rwanda statistical yearbook 2024*.
+**Implemented Pages**
 
-New York City Taxi and Limousine Commission. (2023). *TLC trip record data*. https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page
+- Home – system overview.
+- Trips – interactive trip report.
+- Vendors – vendor report.
+- Locations – location report.
+- Payment Types – payment-type report.
+- Dashboard – summary cards and charts.
 
-Oracle. (n.d.). *Oracle Database SQL language reference: Constraints*. https://docs.oracle.com/en/database/
+**Dashboard Features**
+
+- Total trips.
+- Number of vendors.
+- Number of locations.
+- Revenue summary.
+- Trips by payment type.
+- Trips by vendor.
+- Revenue by payment type.
+
+**Innovation Demonstration**
+
+Show the live APEX application and explain how its reports retrieve information from the Oracle database.
+
+**Screenshots:** Insert APEX screenshots here.
 
 ---
 
-## Thank You
+### Slide 9: Results and Data Pipeline
 
+**Implementation Results**
+
+| Metric | Result |
+|---|---:|
+| Trips analyzed | 1,000 |
+| Vendors | 2 |
+| Locations | 115 |
+| Payment types | 4 |
+| Total revenue | 25,193.74 |
+
+**Data Pipeline**
+
+Raw Dataset → Data Quality and Preparation → Database Design → Oracle Storage → Data Loading and PL/SQL → Triggers, Security and Audit → Oracle APEX → Final Results.
+
+**Data Pipeline Diagram:** Insert `docs/pipeline/data_pipeline.png` here.
+
+**Outcome**
+
+The project demonstrates relational database design, data integrity, PL/SQL programming, business-rule enforcement, auditing and interactive reporting.
+
+---
+
+### Slide 10: Conclusion and Future Work
+
+**Conclusion**
+
+The project demonstrates how Oracle Database 21c XE can be used to manage and analyze transport trip records.
+
+The implementation includes:
+
+- Relational database tables and constraints.
+- PL/SQL procedures, functions and packages.
+- Triggers and business-rule validation.
+- Security controls and audit logging.
+- Oracle APEX reports and dashboards.
+- A documented data pipeline.
+
+**Limitations**
+
+- The dataset represents New York taxi trips, not actual Rwandan tourism company bookings.
+- The current APEX application focuses on reporting and visualization.
+- Live GPS tracking and online booking are not implemented.
+
+**Future Improvements**
+
+- Add customer, driver and vehicle management.
+- Introduce booking and reservation functionality.
+- Add controlled data-entry forms.
+- Integrate GPS tracking and notifications.
+- Expand reporting and analytics.
+
+**Thank You!**
+
+---
+
+### References
+
+- New York City Taxi and Limousine Commission. (2023). *TLC trip record data*. https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page
+- Oracle. (n.d.). *Oracle Database documentation*. https://docs.oracle.com/en/database/
+- Hartleb, P., Friedrich, M., & Richter, B. (2022). *Vehicle scheduling for on-demand vehicle fleets in macroscopic travel demand models*. Transportation.
+- Al-Hawari, F., Al-Sammarraie, M., & Al-Khaffaf, H. (2020). *Design, validation, and comparative analysis of a private bus location tracking information system*. Journal of Advanced Transportation.
