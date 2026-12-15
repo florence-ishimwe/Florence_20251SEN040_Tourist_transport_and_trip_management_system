@@ -13,7 +13,6 @@
 - Database: Oracle Database 21c XE
 - PDB: WED_20251SEN040_FLORENCE_TTM_DB
 - Instructor: Eric Maniraguha
-- GitHub: https://github.com/florence-ishimwe/Florence_20251SEN040_Tourist_transport_management_system
 
 **GitHub Repository:**
 
